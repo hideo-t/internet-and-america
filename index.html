@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>もしアメリカがなければインターネットはなかった</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a2e;
+      --text-primary: #e0ddd5;
+      --text-secondary: #8a8a9a;
+      --accent: #4a9eff;
+      --accent-dim: #2a5a9a;
+      --gold: #c4a35a;
+      --chapter-border: #2a2a3e;
+      --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      --sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.95;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, #1a2a4a 0%, #0f1a2f 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(120,180,255,0.15) 0%, transparent 70%);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(100,160,255,0.3);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: #b0c4de;
+      letter-spacing: 0.15em;
+    }
+    .hero-line {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* ─── Digest Carousel ─── */
+    .carousel-wrap {
+      background: linear-gradient(180deg, #0f1a2f 0%, #0a0e18 100%);
+      padding: 24px 0 20px;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 calc((100vw - min(85vw, 600px)) / 2);
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 min(85vw, 280px);
+      scroll-snap-align: center;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+      aspect-ratio: 3/2;
+    }
+    .carousel-slide:active { transform: scale(0.97); }
+    .carousel-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      padding: 28px 12px 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-family: var(--serif);
+      line-height: 1.4;
+    }
+    .carousel-ch {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-right: 6px;
+      font-family: var(--sans);
+      letter-spacing: 0.06em;
+    }
+    .carousel-dots {
+      text-align: center;
+      padding-top: 12px;
+    }
+    .carousel-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      margin: 0 4px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+    @media (min-width: 600px) {
+      .carousel-slide { flex: 0 0 280px; }
+      .carousel-track { padding: 0 calc((100vw - 900px) / 2); gap: 18px; }
+    }
+
+    /* ─── Navigation ─── */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--chapter-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+    .nav-bar .nav-title {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .nav-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover {
+      color: var(--accent);
+      background: rgba(74,158,255,0.1);
+    }
+
+    /* ─── TOC ─── */
+    .toc {
+      max-width: 700px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+    }
+    .toc h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .toc-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-left: 2px solid var(--chapter-border);
+      transition: all 0.25s;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: rgba(74,158,255,0.04);
+      padding-left: 24px;
+    }
+    .toc-num {
+      font-size: 0.75rem;
+      color: var(--accent-dim);
+      font-weight: 700;
+      min-width: 20px;
+    }
+
+    /* ─── Characters ─── */
+    .characters {
+      max-width: 700px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .characters h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .char-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .char-meta {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .char-meta span {
+      background: rgba(74,158,255,0.1);
+      padding: 1px 8px;
+      border-radius: 4px;
+    }
+    .char-appearance {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 6px;
+      border-left: 2px solid var(--chapter-border);
+      padding-left: 10px;
+    }
+    .char-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── Divider ─── */
+    .section-divider {
+      width: 40px; height: 1px;
+      background: var(--chapter-border);
+      margin: 0 auto;
+    }
+
+    /* ─── Chapter ─── */
+    .chapter {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      border-top: 1px solid var(--chapter-border);
+    }
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .chapter-number {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .chapter-image {
+      margin: 0 -20px 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--chapter-border);
+    }
+    .chapter-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.92;
+    }
+    .chapter-body p {
+      margin-bottom: 1.2em;
+      text-indent: 1em;
+      text-align: justify;
+    }
+    .chapter-body p:empty {
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--chapter-border);
+    }
+
+    /* ─── Reading mode toggle ─── */
+    .mode-toggle {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* --- TTS Read Aloud --- */
+    .tts-fab {
+      position: fixed; bottom: 80px; right: 20px; z-index: 200;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--accent); color: #fff; border: none;
+      font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tts-fab:hover { transform: scale(1.1); }
+    .tts-fab.speaking { background: #e74c3c; animation: tts-pulse 1.5s infinite; }
+    @keyframes tts-pulse {
+      0%,100% { box-shadow: 0 4px 16px rgba(231,76,60,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(231,76,60,0.7); }
+    }
+    .tts-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(20,20,30,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--chapter-border);
+      padding: 10px 16px; display: none;
+      align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 0.85rem;
+    }
+    .tts-bar.active { display: flex; flex-wrap: wrap; }
+    .tts-bar button {
+      background: none; border: 1px solid var(--text-secondary);
+      color: var(--text-primary); border-radius: 6px;
+      padding: 6px 12px; cursor: pointer; font-size: 0.8rem;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .tts-bar button:hover { border-color: var(--accent); color: var(--accent); }
+    .tts-bar .tts-info {
+      flex: 1; color: var(--text-secondary);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      min-width: 80px;
+    }
+    .tts-bar .tts-speed {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--text-secondary); font-size: 0.75rem;
+    }
+    .tts-bar .tts-speed input { width: 60px; accent-color: var(--accent); }
+    body.light .tts-bar {
+      background: rgba(245,245,240,0.95); border-top-color: #ddd;
+    }
+    body.light .tts-bar button { border-color: #999; color: #333; }
+    body.light .tts-bar .tts-info { color: #666; }
+
+    /* ─── Light mode ─── */
+    body.light {
+      --bg-primary: #f5f0e8;
+      --bg-secondary: #ebe5d9;
+      --bg-card: #fff;
+      --text-primary: #2a2a2a;
+      --text-secondary: #6a6a6a;
+      --chapter-border: #d5cfc3;
+      --accent: #2563eb;
+      --accent-dim: #6b9eff;
+      --gold: #8a6d2b;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .chapter { padding: 50px 16px; }
+    }
+
+    /* ─── Scroll progress ─── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+
+  <header class="hero">
+    <h1 class="hero-title">もしアメリカがなければインターネットはなかった</h1>
+    <p class="hero-sub">GENERATED WITH LOCAL AI — OLLAMA + STABLE DIFFUSION</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <nav class="nav-bar">
+    <span class="nav-title">目次</span>
+    <a href="#chapter-1">第1章</a><a href="#chapter-2">第2章</a><a href="#chapter-3">第3章</a><a href="#chapter-4">第4章</a><a href="#chapter-5">第5章</a><a href="#chapter-6">第6章</a><a href="#chapter-7">第7章</a><a href="#chapter-8">第8章</a>
+  </nav>
+
+  <div class="toc">
+    <h3>— 目次 —</h3>
+        <a href="#chapter-1" class="toc-item"><span class="toc-num">1</span><span class="toc-label">静寂の日常</span></a>
+        <a href="#chapter-2" class="toc-item"><span class="toc-num">2</span><span class="toc-label">疑問への始まり</span></a>
+        <a href="#chapter-3" class="toc-item"><span class="toc-num">3</span><span class="toc-label">謎解きの序章</span></a>
+        <a href="#chapter-4" class="toc-item"><span class="toc-num">4</span><span class="toc-label">新たな地平線</span></a>
+        <a href="#chapter-5" class="toc-item"><span class="toc-num">5</span><span class="toc-label">アメリカの影</span></a>
+        <a href="#chapter-6" class="toc-item"><span class="toc-num">6</span><span class="toc-label">デジタル黎明期</span></a>
+        <a href="#chapter-7" class="toc-item"><span class="toc-num">7</span><span class="toc-label">結び目の発見</span></a>
+        <a href="#chapter-8" class="toc-item"><span class="toc-num">8</span><span class="toc-label">世界の真相</span></a>
+  </div>
+
+  <div class="characters">
+    <h3>— 登場人物 —</h3>
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-name">翔太</div>
+        <div class="char-meta"><span>主人公</span><span>25歳</span></div>
+        <div class="char-appearance">青年、黒髪で眼鏡をかけている。</div>
+        <div class="char-desc">好奇心が強く、世界の違和感に気づく人物</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">美咲</div>
+        <div class="char-meta"><span>サブキャラ</span><span>30歳</span></div>
+        <div class="char-appearance">女性、黒髪ショートカット。</div>
+        <div class="char-desc">知的で冷静な分析力を持つ研究者</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <main>
+
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-header">
+        <span class="chapter-number">第1章</span>
+        <h2 class="chapter-title">静寂の日常</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第1章　静寂の日常</p>
+
+        <p>朝、まだ真っ暗な部屋に、遠くで鳴る鳥の声が聞こえる。窓ガラス越しには何も見えない夜空。翔太は布団から這い出し、薄明かりの中でテレビを点ける。</p>
+
+        <p>「今日も一日が始まる」彼は呟き、朝食を作る。</p>
+
+        <p>学校では友人たちと雑談をする。</p>
+        <p>「最近の映画は面白いよね？」</p>
+        <p>「そうか？ 俺はまだ観てないな」</p>
+
+        <p>翔太が口を開く。「インターネットって本当に存在しないんだね」と言う。他の学生たちは彼を見つめ返す。</p>
+        <p>「インターネット、何それ？」</p>
+        <p>「え、ニュースとか見てないのかよ」</p>
+        <p>「テレビでしか情報取らないし……そんなの見たことねぇさ」</p>
+
+        <p>天井から漏れる日差しが教室を柔らかく照らしている。</p>
+
+        <p>翔太は黙り込む。友人たちが互いに見合って笑う。</p>
+        <p>「まあいいや、あいつはいつも変なことを言ってるんだよ」と誰かが言う。</p>
+
+        <p>昼休みの放課後に、公園でベンチに座った翔太は雑誌を読む。</p>
+        <p>ページを開くたびに紙の質感とインクの匂い。色褪せない写真を見つめる。</p>
+
+        <p>彼は時折頭上を流れる雲や鳴き声だけが聞こえる鳥たちを見る。</p>
+
+        <p>帰り道、街路樹の葉々から落ちる日陰。</p>
+        <p>「もしインターネットがあったら？」という考えに翔太はふと立ち止まる。空気中にはただ風のみ。</p>
+        <p>彼は静かな世界を見上げた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-header">
+        <span class="chapter-number">第2章</span>
+        <h2 class="chapter-title">疑問への始まり</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第2章　疑問への始まり</p>
+
+        <p>薄い雲が月光に溶け合う夜。風が葉音を紡ぎ、建物の影が道を包むように広がっていた。翔太は公園のベンチで美咲と向かい合っている。</p>
+
+        <p>「情報革命」という言葉を聞いた時、彼は何者かを思い描いた。</p>
+        <p>それは未知でありながらも何かに触れた瞬間だった。</p>
+        <p>しかし周囲には誰もいない。</p>
+        <p>静けさだけが二人の間に広がる。</p>
+
+        <p>「美咲さん。あのね、『インターネット』ってなに？」</p>
+
+        <p>質問は口から出ていて、自分でも驚いたような表情をしていた。</p>
+        <p>彼女は一呼吸置いて答える。</p>
+
+        <p>「それが何なのかわからないなんて……」</p>
+        <p>手探りで言葉を探す。視線が揺れるように彷徨う。</p>
+
+        <p>「情報を伝達する方法の一つよね？</p>
+        <p>世界中の人がつながっているネットワークのようなもの」</p>
+
+        <p>答えを探し求める声。</p>
+        <p>彼女は自分の知識も疑問に思っていたようだった。</p>
+
+        <p>「それがあるから、今とは違う仕組みで生活ができているんだよ」</p>
+        <p>情報革命という言葉を口に出すと、美咲の表情がかすかに硬くなった。</p>
+        <p>驚きよりも困惑が浮かんでいた。</p>
+
+        <p>「その『インターネット』ってものが存在しない世界だと……？」</p>
+        <p>彼女の指先は震えていて、それを隠そうともしなかった。</p>
+
+        <p>月光が風に乗ってきた。冷たい空気と暖かい身体の温度が混ざり合うように。</p>
+        <p>質問に対する答えよりも、美咲の反応に翔太は何故か心地よさを覚えたような気がした。</p>
+        <p>その間だけは二人で共有する静けさがあった。</p>
+
+        <p>「そう……だね」</p>
+        <p>彼女は自分の言葉を見つめ返すようだった。それから視線を上げ、翔太と目が合う。</p>
+
+        <p>夜の匂いが二人に近づいてきたように感じた。</p>
+        <p>月光も薄く、公園全体が静寂の中に浮かんでいるような錯覚に陥った。</p>
+
+        <p>美咲は黙ってうなずいた。その表情には何らかの感情があったようだが、それは言葉ではなく見た目ではわからない。</p>
+        <p>ただ二人で存在していた時間だけは確かに感じられていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-header">
+        <span class="chapter-number">第3章</span>
+        <h2 class="chapter-title">謎解きの序章</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第3章　謎解きの序章</p>
+
+        <p>古い図書館の一室。暖炉から煙がゆっくりと立ち上り、部屋全体に焦げた木屑の匂いを纏う。外では春めいてきた風が窓枠を軽く揺らし、カーテン越しには遠近の鳥たちのさえずりが聞こえる。</p>
+
+        <p>「ここにある古い記録物から何かヒントが見つかるかもしれない」翔太は図書館奥深くに置かれた大きな木製本棚を指差した。彼の言葉とは裏腹に、静かな空気が二人の間を取り巻いている。</p>
+        <p>美咲は何も答えず、ただ頷いただけだった。</p>
+
+        <p>「あの日以来ずっと考え続けていた」翔太は図書館の中を見渡す。「何故我々にはインターネットが存在しないのか。何かを失ったような感覚に囚われている」</p>
+
+        <p>二人の視線が合う瞬間、美咲もまた自分の胸の奥底でその問いと共鳴していることを自覚する。</p>
+
+        <p>「情報革命とは一体どんなものだったのだろう」翔太は図書館の中にある古い机に向かい、重厚な古文書を広げた。「我々が知らない世界があったとしたら」</p>
+
+        <p>美咲も近づき、手に取った一枚のページから目を通す。そこには時代を超えて綴られた文字たちが静かに息づいている。</p>
+
+        <p>「これは18世紀の通信手段に関する記録だ」翔太は声を低めた。「馬車と郵便局による書簡や小包み」</p>
+
+        <p>美咲は何も言わずにページを開き、次第にその内容へ引き込まれていく。</p>
+        <p>遠くで時計が音高く時を刻む。二人の間には時間さえ静止したかのような感覚があった。</p>
+
+        <p>「そして20世紀前半」翔太は古文書の中で新たな記録を見つける。「電話や無線通信が始まった」</p>
+
+        <p>ページを繰る度に、それぞれの時代が独特な情報伝達手段を持っていたことが明らかになる。それらを読み進めることで、徐々に未来へと導かれる感覚に翔太は囚われていく。</p>
+        <p>美咲もまた静かな表情の中で考え込みながら、次から次への情報を追っていく。</p>
+
+        <p>「そして21世紀」翔太の声が僅かに震える。「我々の知らない何かが始まった」</p>
+
+        <p>その瞬間、美咲と翔太の視線がかぶさった。互いを凝視する二人の間に、未知なる世界への扉が開いたような錯覚さえ起こる。</p>
+        <p>古文書の中から現代へ続く繋がりを見出し、それぞれの胸には共鳴を感じた。</p>
+
+        <p>「でも」美咲は僅かに口を開き、「私達にはその先がない」</p>
+
+        <p>翔太は何も答えず、ただ視線を合わせただけだった。彼女の言葉と重なる何かがあった。</p>
+        <p>遠くで鳥が羽音を立てて飛んでいくのを二人同時に感じた。</p>
+
+        <p>暖炉から上がった煙は窓枠に沿って外へと舞い上がり、まるで古い過去と共に新たな未来への道しるべとなるかのような静寂が部屋中に広がっていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-header">
+        <span class="chapter-number">第4章</span>
+        <h2 class="chapter-title">新たな地平線</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第4章　新たな地平線</p>
+
+        <p>冬の日暮れ。図書館の窓から漏れる青白い光が、膨らみ始めた雪粒と交差する。紙の匂いの中に古い時代の息づかいを感じながら、翔太はページをめくる音だけが響く静寂の中で、美咲と共に過去を探求していた。</p>
+
+        <p>「アメリカの独立戦争に始まる歴史は、世界を変えた」翔太は本棚から取り出した古文書を開いた。</p>
+        <p>「そうね。その頃の通信手段を見ると、現代との違いが浮かび上がる」</p>
+
+        <p>図書館内では微かな暖炉の音と共に、人々が静寂な調べを奏でる。「でも、それ以上に重要なのは、戦争後の社会変革だ」翔太は眉間に皺を作った。</p>
+
+        <p>「通信技術と産業革命。どちらも相互作用があったわ」</p>
+
+        <p>二人はページをめくる手を止め、窓外の景色を見つめた。</p>
+        <p>雪が細かく舞い降りる様子に、時間や空間の輪郭さえ曖昧になる。</p>
+
+        <p>美咲は図書館の静けさの中で深呼吸。「それと同時に、世界全体で情報管理が始まった。アメリカからヨーロッパまで」</p>
+        <p>翔太もまた言葉を選びながら答える。「そう。そしてインターネット以前にも遥か昔より通信技術が発展していたんだ」</p>
+
+        <p>図書館の天井からは薄明かりが漏れ、二人は静かな光の中で古文書に目を通す。</p>
+        <p>「19世紀末には電報や電話が広く普及し始めた。それから20世紀に入ると無線通信が始まる」翔太はページをめくりながら言った。</p>
+
+        <p>美咲も口を開いた。「その頃の世界では情報革命が進行中だったわけね」</p>
+
+        <p>図書館の一角で暖炉の煙がゆっくりと上昇する。二人の会話に静かな音響を加える。</p>
+        <p>「そう、20世紀半ばにはテレビが普及し始める」翔太は指先でページを繰りながら答えた。</p>
+
+        <p>美咲もまた図書館の中から外を見つめた。「その頃になると情報の伝達速度や量が急速に増大したわけね」</p>
+
+        <p>二人の視線は暖炉の火と雪景色に向かい、それぞれ異なる世界を探求していた。</p>
+        <p>「そして70年代末からはパソコンが始まり」翔太はページをめくりながら言った。</p>
+
+        <p>美咲もまた図書館の中から外を見つめた。「それと共に人々の生活にも大きな変化が訪れるわけね」</p>
+
+        <p>静寂な空間の中で二人それぞれ異なる過去を探求し、その間に存在する新たな地平線を感じる。</p>
+        <p>「しかし」と翔太は深呼吸した。</p>
+
+        <p>二人の視界には雪粒と青白い光だけが浮かんでいた。それらが交差しながら虚ろな景色を描き出すように見えた。</p>
+        <p>美咲もまた図書館の中から外を見つめた。「その先に何があったのか、それを知りたいわ」</p>
+
+        <p>二人の間には静寂と微かな暖炉の音だけが残る。それぞれ異なる過去を探求し、その間に存在する新たな地平線を感じながら。</p>
+        <p>雪粒はさらに積もり続け、図書館の中に光を閉じ込めようとするかのように見えた。</p>
+
+        <p>「でも」と翔太はページを開いたまま静寂の中で言った。「それは今から考えるべきこと」</p>
+
+        <p>美咲もまた図書館の中を見回した。「確かに。ただその先には必ず何かが待っている気がするわ」</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-5">
+      <div class="chapter-header">
+        <span class="chapter-number">第5章</span>
+        <h2 class="chapter-title">アメリカの影</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第5章　アメリカの影</p>
+
+        <p>冬空が薄暗くなりかける頃、図書館の窓ガラスに雪粒が舞い落ちる。本棚から離れると、冷たい息が白く立ち上り、床を見つめながら歩みを進める翔太は、自身の足音だけが静かな空間の中で響き渡っていることに気づいた。</p>
+
+        <p>「まるで冬眠前の動物のようにね。」</p>
+        <p>美咲も図書館の出口に向かい、暖房機から漏れるわずかな熱気へと手を伸ばす。</p>
+        <p>外からの風雪は窓枠に押し寄せているが、その隙間からは灯り一つない夜景だけが広がっていた。</p>
+
+        <p>「アラン・チューリングについて調べたけど、彼の業績がアメリカでの技術発展への影響を考えると…」</p>
+        <p>翔太は図書館から出る際、足元に落ちていた古新聞を拾い上げて読み始めた。雪粒があらゆる音を消し去り、遠くで聞こえるのは時折風の唸るだけだ。</p>
+
+        <p>「しかし彼が生きた時代にはアメリカもまだ存在しなかったんだよな…」</p>
+        <p>美咲は図書館から出たばかりなのに既に寒さを感じており、自身を取り巻くこの不思議な世界について考えていた。雪粒をかき分けつつ歩み進めると、街灯の下では自分が吐いた息が白煙となって夜空へと舞い上がっていく。</p>
+
+        <p>「そうなんだよね…でも彼はアメリカ人の影響を受けた研究者だったからね」</p>
+        <p>翔太も美咲と同じように風に吹かれている自分の呼吸を眺めながら答える。二人とも冬の寒さの中で、それぞれ心の中に浮かぶイメージを追い求め続けた。</p>
+        <p>街灯が一つまた一つと見えなくなる程遠くまで歩いたとき、音楽ホールの明かりだけが夜色を切り裂いて光っていた。</p>
+
+        <p>「ビートルズって聞いてもなにも思い浮かばないけど」</p>
+        <p>雪の中での美咲の一言に、翔太は思わず立ち止まり、「それが普通なんだよ」と答えた。</p>
+        <p>彼女はその音楽ホールの明かりを見つめつつ頷き返す。</p>
+
+        <p>「でもビートルズがいなかったら、アラン・チューリングも存在しなかったんだよね」</p>
+        <p>美咲は自分の言葉に少し驚いていた。雪粒を掻き分ける手で顔を覆って息を止める。</p>
+        <p>翔太の視線を受けつつ、「ビートルズとアラン・チューリング？」「彼らがいなかったら世界はどうなっていた？」</p>
+        <p>彼女はその問いに対して、ただ街灯の明かりを見つめながら、自分の中にある答えを探していた。</p>
+
+        <p>雪粒が地面に落ちる音。夜空を横切って行く風。二人はそれぞれ自身の中で思い描くアメリカという名前の影と向き合い続けた。</p>
+        <p>遠い世界から聞こえてくるのは、まるで冬の静寂の中に浮かぶ音楽ホールからの温かい歌だけだ。</p>
+
+        <p>雪粒が降り止み、冷たい夜空を見上げる美咲。彼女の視線はもう建物の中へと向けられていた。「ここにはインターネットもなければスマートフォンもない」と翔太はつぶやく。</p>
+        <p>しかし二人の口から漏れる言葉と共に、その世界観が徐々に揺らいでいく。</p>
+
+        <p>音楽ホールからの光り。それが夜闇を薄く切り裂きつつ広がる。美咲と翔太はそれぞれ自分たちの中に想像する未来へ向かって歩み始める。</p>
+        <p>雪粒が降らなくなった静寂の中、二人の足音だけが街路に響いていた。</p>
+
+        <p>「もしアメリカがあったら…」</p>
+        <p>風に乗せて聞こえるその声は遠くで小さくなっていく。冬空を見上げた美咲と翔太の視線には、そこにあるのはただ光る星一つだった。</p>
+        <p>それ以上、何も言葉を交わさない二人が、夜闇と共に歩き続ける。</p>
+
+        <p>雪粒の音。灯りだけが静寂に舞い上がる。その中で一人また一人が未来へと向けられた目覚めを感じていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-6">
+      <div class="chapter-header">
+        <span class="chapter-number">第6章</span>
+        <h2 class="chapter-title">デジタル黎明期</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第6章　デジタル黎明期</p>
+
+        <p>朝露が街の石畳に薄い霜を作り、陽光がその上をゆっくりと這いずる。翔太は窓から外を見つめながら、昨日の会話を思い返していた。美咲の言葉は彼の中に違和感を与え続けた。</p>
+
+        <p>「しかし」と美咲が口を開く。「アメリカという国があったこと自体に大きな謎がある」</p>
+
+        <p>二人は朝食を前にして黙り込んだ。</p>
+        <p>パン屋から漂う温かい生地とコーヒー豆の香り。その匂いだけでも一日が始まる理由を感じた。</p>
+
+        <p>「彼らが、デジタル革命への道筋を作った」と美咲。「アラン・チューリング以前にさかのぼる。1940年代後半から始まった、ある種の独創性」</p>
+
+        <p>雪解け水と春雨混じりの季節。薄曇りで、遠く山々が霞んで見える。</p>
+
+        <p>「それは何を指すんですか？」翔太は美咲に視線を投げた。「具体的には？」</p>
+
+        <p>「初期のARPANET。インターネットの起源」美咲はコーヒーから目を離さずに答えた。「その背後にある、ある種の孤独な情熱」</p>
+
+        <p>二人の間が一瞬静かになった。</p>
+
+        <p>「彼らは何を見ていたんですか？」翔太は再び質問した。</p>
+        <p>「冷たいコンクリートに囁きかけるように」美咲は言った。「電子信号。情報が行き交うその音を」</p>
+
+        <p>春の陽射し、しかしまだ肌寒さがある。雪解け水が道端で小さな川を作っている。</p>
+
+        <p>「それが何だったのか？」翔太。</p>
+        <p>「それは歴史と未来への窓」美咲は答えた。「見えない世界への手紙だった」</p>
+
+        <p>二人は何も言わずに立ち上がった、それぞれの思考を重ねる。公園のベンチに座り込み、冬枯れの木々が春に向けて芽吹き始めた様子を見つめた。</p>
+
+        <p>「初期ウェブサイトなんてものがあったらしい」翔Ṫ太は言った。「そんな情報源見たことないですよ」</p>
+
+        <p>美咲は静かに微笑んだ。</p>
+        <p>「それはある種の奇跡。その瞬間、世界は変わった」</p>
+
+        <p>彼らが見つけた資料から読み取る限り、人々は初めて自分の声を電子化して発信した。</p>
+
+        <p>「それが現在へと繋がっている」美咲。「デジタル時代への転換点だった」</p>
+
+        <p>二人の影が春日の中で揃う。遠くで子供たちがボール遊びをしている音。</p>
+        <p>未来とは、過去から来る一連の断片を組み立てたものである。</p>
+
+        <p>「それが何を意味するんですか？」翔太は美咲に尋ねる。「我々には見えていない現実」</p>
+
+        <p>彼女の顔色がわずかによぎった。視線を受け止める。</p>
+        <p>「それは可能性と限界」美咲は言った。「人間の想像力そのものが繋げた未来への道筋」</p>
+
+        <p>二人は何も言わずに立ち上がった、公園を後にした。</p>
+
+        <p>街灯りが夜更けに揺らめくように。彼らの会話は終わっていた。</p>
+        <p>しかし、それは新たな始まりだった。</p>
+
+        <p>春風と石畳の音、遠近の静寂さ。微かな未来への期待がその中で聞こえるようであった。</p>
+
+        <p>公園の外から、子供たちの笑い声が響いた。それだけを残して。</p>
+
+        <p>（終わり）</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-number">第7章</span>
+        <h2 class="chapter-title">結び目の発見</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第7章　結び目の発見</p>
+
+        <p>夜半の都市、静寂が辺りに広がる。薄暗い街灯からの光だけが、石畳の道と建物の影を落とした。冷たい風が吹き抜けていく。</p>
+
+        <p>翔太は美咲と共に古いデータセンターへ向かっていた。今や忘れ去られた場所だが、ここにはデジタル時代のはじまりが詰まっているだろうという期待があった。</p>
+        <p>彼らの足音だけが夜道に響く。「暖かい飲み物でも持ってきましょう」と美咲は言った。</p>
+
+        <p>二人は建物の中に入り込んだ。重厚な鉄扉を潜るとき、ガラス窓から洩れる薄明かりの中に浮かぶ機械群の姿が目についた。</p>
+        <p>「ここに何かがあるはずです」翔太は呟く。「しかし、この場所を探検するためには、特別なものが必要です」</p>
+
+        <p>美咲が鞄の中から一枚のカードを取り出した。「データセンターの管理者パスワードを持つものだけが入れる地下室がある。私が得た情報だ」</p>
+
+        <p>二人の影が壁に伸び、縮む。</p>
+
+        <p>地下に入ると、冷たい空気が彼らを包んだ。</p>
+        <p>「まるで過去の中に迷い込んだよう」翔太は静かに言った。</p>
+        <p>古いサーバーラックが並ぶ空間には、微かなファン音と電源ユニットから漏れる青白い光だけがある。電子部品の匂いが鼻腔をつついていく。</p>
+
+        <p>美咲が一つの機械に近づいた。「これはARPANET時代からのものでしょう」彼女は指先で筐体を撫する。</p>
+        <p>「そうですね、インターネットの始まりですね」翔太もその隣に立つ。静かな音が空間全体を通じて響き渡る。</p>
+
+        <p>美咲が一つの古い端末機を開けた。「ここには初期のネットワーク情報があるはずです」</p>
+
+        <p>翔太はそれを見ると、「もしアメリカ以外でこの技術が始まったとしたら、世界はどうなっていたでしょう」彼女に問い返した。</p>
+        <p>「おそらく、もっと遅れて進化していたかもしれませんね」と美咲も答えた。しかし、それが良いか悪いか判断するのは難しい。</p>
+
+        <p>機械の筐体には埃が溜まっている。「歴史はこのような形で刻まれていくんです」</p>
+
+        <p>二人はそれぞれの思いを胸に、その空間を見つめた。</p>
+        <p>「ここから先へ続く何かがあるはずです」翔太は呟いた。彼女の肩越しに、彼女の方を見て言った。</p>
+
+        <p>微かな光の中での静寂が彼らを包み込むようにした。時折風切り音が聞こえてくるだけだった。</p>
+
+        <p>冷たい石畳の上で二人は立ち尽くしていた。</p>
+        <p>「明日また来てみましょう」美咲はその言葉と共に薄明かりの中で消えた。</p>
+
+        <p>空気が彼女と翔太との間に広がった。静寂に包まれた空間から、時間という流れを感じる。</p>
+        <p>微かな光だけが彼らを照らし続けている。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-8">
+      <div class="chapter-header">
+        <span class="chapter-number">第8章</span>
+        <h2 class="chapter-title">世界の真相</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第8章　世界の真相</p>
+
+        <p>朝靄が街に静かと流れ込んでいた。曇り空からの漏れる光が、アスファルト通り一面につや消し銀色を与えていく。翔太は窓際でコーヒーを飲みながら、昨日訪れたデータセンターでの出来事を思い返していた。</p>
+
+        <p>「美咲さん、今日も来て良かったな」</p>
+
+        <p>彼女の携帯電話に連絡を入れるが、すぐには応答がない。「もしもし」と微かな静寂の向こうから聞こえてくるのは鈍いノイズだけだ。翔太はため息を吐きながら受話器を置く。</p>
+
+        <p>朝食後のコーヒーが少し冷めてしまっていた。彼はそれを口に含み、ゆっくりと舌で暖めていく。「美咲さんには伝わるかな…」考え事を続ける内側から、急な音とともに窓ガラスが軋んだ。見るとそこには雨粒を弾くような黒い傘を差した美咲の姿があった。</p>
+
+        <p>「すみません、まだ起きてたんですね」</p>
+
+        <p>彼女は無言で笑顔を見せるだけだ。「今日こそゆっくり話したいんです」静かな口調から漏れる熱意が伝わってくる。翔太も微笑んで頷くと、「さあ早く入って」と言った後、窓を閉めて風雨の外へ向かう。</p>
+
+        <p>二人は再び古いデータセンターに足を運んだ。「ここはネットワークの始まりですね」美咲が静かな声で語りかける。翔太もそれに答えずに、僅かな音だけ響く地下室を見渡す。</p>
+
+        <p>「もしアメリカ以外でも同じ状況になったら…この時代からインターネットという概念自体存在しないんですか？」彼女の一問に翔太はしばし黙っていた。「それは違うんだよ」やがて言葉を紡ぎ出す。「ネットワークの原型があったとしても、それが世界中で広まる機会がなかった。アメリカからのスタートだったからこそ…」</p>
+
+        <p>「でも美咲さん、君も気づいたよね？」彼女の目を見つめると、「確かにね」と小さく返事する。「インターネットは単なる技術じゃないわ」静かな室内に響き渡る音。</p>
+
+        <p>壁の奥にはARPANET時代の初期端末が並んでいる。二人はその前に立ち止まり、手を伸ばす。「これがすべてだったんだよ…アメリカだけからの広がりがあったからこそ、世界中で機能するようになった」翔太も美咲と共にこの事実に深く考え込む。</p>
+
+        <p>「でも考えてみてほしい」「もしアメリカという国がないとしたら？」彼女の口調は静かだが力強い。「インターネットそのものが存在しないのね」</p>
+
+        <p>二人とも黙って頷き、室内を見渡す。古い機械が並ぶ地下室には今なお微かな電気が流れていた。</p>
+
+        <p>「美咲さん…」翔太も同じように言葉を紡ぎ出す。「確かに世界は違ったと思うよ」「でもそれがなければ我々も存在しないよね」</p>
+
+        <p>彼らの視線が交差する場所で、静寂の中から新たな洞察が始まった。それは単なる技術以上の何かだった。</p>
+
+        <p>雨粒と共に冷たい風音が窓ガラスを叩く。翔太と美咲は無言でそっとその外へ手を伸ばすだけだ。「また来るね」</p>
+
+        <p>彼らの視線はそのまま静寂の中で溶けていった。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>もしアメリカがなければインターネットはなかった</p>
+    <p>Generated locally with Ollama + Stable Diffusion</p>
+  </footer>
+
+
+  <button class="tts-fab" id="ttsFab" onclick="ttsToggle()" title="Read aloud">
+    <span id="ttsFabIcon">&#x1f50a;</span>
+  </button>
+  <div class="tts-bar" id="ttsBar">
+    <button onclick="ttsPause()" id="ttsPauseBtn">&#x23f8;</button>
+    <button onclick="ttsStop()">&#x23f9;</button>
+    <button onclick="ttsPrev()">&#x23ee;</button>
+    <button onclick="ttsNext()">&#x23ed;</button>
+    <span class="tts-info" id="ttsInfo">Ready</span>
+    <span class="tts-speed">
+      <input type="range" id="ttsSpeed" min="0.5" max="2.0" step="0.1"
+             value="1.0" onchange="ttsSetSpeed(this.value)" />
+      <span id="ttsSpeedVal">1.0x</span>
+    </span>
+  </div>
+
+  <button class="mode-toggle" onclick="toggleMode()">🌗 表示切替</button>
+
+  <script>
+    // Reading mode
+    function toggleMode() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // === TTS (Web Speech API) ===
+    const synth = window.speechSynthesis;
+    let ttsChs = [], ttsI = 0, ttsRate = 1.0, ttsOn = false, ttsPd = false;
+
+    document.querySelectorAll('.chapter').forEach((sec, i) => {
+      const b = sec.querySelector('.chapter-body');
+      const t = sec.querySelector('.chapter-title');
+      if (b) ttsChs.push({
+        title: t ? t.textContent : ('Ch.' + (i+1)),
+        text: b.textContent.trim(), el: sec
+      });
+    });
+
+    function ttsToggle() {
+      if (!synth) { alert('Speech not supported'); return; }
+      if (ttsOn) { ttsStop(); return; }
+      const sy = window.scrollY + window.innerHeight / 3;
+      let cl = 0;
+      ttsChs.forEach((c, i) => { if (c.el.offsetTop <= sy) cl = i; });
+      ttsI = cl; ttsOn = true; ttsPd = false;
+      document.getElementById('ttsFab').classList.add('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x23f9;';
+      document.getElementById('ttsBar').classList.add('active');
+      _ttsRead();
+    }
+
+    function _ttsRead() {
+      if (ttsI >= ttsChs.length) { ttsStop(); return; }
+      synth.cancel();
+      const ch = ttsChs[ttsI];
+      document.getElementById('ttsInfo').textContent = ch.title;
+      ch.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Split by Japanese sentence endings for reliable playback
+      const sents = ch.text.match(/[^。！？
+]+[。！？]?/g) || [ch.text];
+      let si = 0;
+
+      function next() {
+        if (!ttsOn) return;
+        if (si >= sents.length) {
+          ttsI++;
+          if (ttsI < ttsChs.length) setTimeout(_ttsRead, 800);
+          else ttsStop();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(sents[si].trim());
+        u.lang = 'ja-JP'; u.rate = ttsRate;
+        const vs = synth.getVoices();
+        const jv = vs.find(v => v.lang && v.lang.startsWith('ja'));
+        if (jv) u.voice = jv;
+        u.onend = () => { si++; next(); };
+        u.onerror = () => { si++; next(); };
+        synth.speak(u);
+      }
+      next();
+    }
+
+    function ttsPause() {
+      if (!ttsOn) return;
+      if (ttsPd) {
+        synth.resume(); ttsPd = false;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+      } else {
+        synth.pause(); ttsPd = true;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x25b6;';
+      }
+    }
+
+    function ttsStop() {
+      synth.cancel(); ttsOn = false; ttsPd = false;
+      document.getElementById('ttsFab').classList.remove('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x1f50a;';
+      document.getElementById('ttsBar').classList.remove('active');
+      document.getElementById('ttsInfo').textContent = 'Ready';
+      document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+    }
+
+    function ttsNext() { if (ttsOn && ttsI < ttsChs.length - 1) { ttsI++; _ttsRead(); } }
+    function ttsPrev() { if (ttsOn && ttsI > 0) { ttsI--; _ttsRead(); } }
+    function ttsSetSpeed(v) {
+      ttsRate = parseFloat(v);
+      document.getElementById('ttsSpeedVal').textContent = v + 'x';
+    }
+    if (synth) synth.onvoiceschanged = () => synth.getVoices();
+
+    /* ─── Carousel ─── */
+    (function() {
+      const track = document.getElementById('carouselTrack');
+      if (!track) return;
+      const dots = track.parentElement.querySelectorAll('.carousel-dot');
+      const slides = track.querySelectorAll('.carousel-slide');
+      if (slides.length < 1) return;
+      function updateDots() {
+        const sw = slides[0].offsetWidth + 14;
+        const idx = Math.round(track.scrollLeft / sw);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+      track.addEventListener('scroll', updateDots, { passive: true });
+      dots.forEach(d => d.addEventListener('click', () => {
+        const sw = slides[0].offsetWidth + 14;
+        track.scrollTo({ left: parseInt(d.dataset.idx) * sw, behavior: 'smooth' });
+      }));
+      let paused = false, timer = setInterval(() => {
+        if (paused) return;
+        const sw = slides[0].offsetWidth + 14;
+        const mx = track.scrollWidth - track.clientWidth;
+        const nx = track.scrollLeft + sw;
+        track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+      }, 4000);
+      track.addEventListener('touchstart', () => { paused = true; clearInterval(timer); }, { passive: true });
+      track.addEventListener('touchend', () => {
+        paused = false;
+        timer = setInterval(() => {
+          if (paused) return;
+          const sw = slides[0].offsetWidth + 14;
+          const mx = track.scrollWidth - track.clientWidth;
+          const nx = track.scrollLeft + sw;
+          track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+        }, 4000);
+      }, { passive: true });
+    })();
+
+  </script>
+</body>
+</html>
